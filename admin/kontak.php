@@ -1,12 +1,31 @@
+<<<<<<< HEAD
 <?php
 include '../koneksi/koneksi.php';
 
 // hhanya melihat data yang di kirim dari halaman depan
+=======
+<!-- <?php 
+	session_start();
+	if(!isset($_SESSION['nama'])) {
+		header("Location:login.php");
+		exit;
+	}
+
+?> -->
+
+<?php include '../koneksi/koneksi.php';
+
+// hanya melihat data yang dikirim dari halaman depan 
+>>>>>>> 723072806b5f36a2192bcf6be6207829eb4e60f0
 $query = mysqli_query(
     $koneksi,
     "SELECT * FROM contacts ORDER BY id DESC"
 );
 $rows = mysqli_fetch_all($query, MYSQLI_ASSOC);
+<<<<<<< HEAD
+=======
+
+>>>>>>> 723072806b5f36a2192bcf6be6207829eb4e60f0
 ?>
 
 <!DOCTYPE html>
@@ -22,7 +41,11 @@ $rows = mysqli_fetch_all($query, MYSQLI_ASSOC);
 
     <title>Dashboard - Web Compro</title>
 
+<<<<<<< HEAD
     <?php include '_inc/css.php' ?>
+=======
+    <?php include '_inc/css.php' ?> 
+>>>>>>> 723072806b5f36a2192bcf6be6207829eb4e60f0
 
 </head>
 
@@ -51,15 +74,24 @@ $rows = mysqli_fetch_all($query, MYSQLI_ASSOC);
                     <!-- Page Heading -->
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Kontak Kami</h1>
+<<<<<<< HEAD
 
                     </div>
 
                     <div class="row">
                         <div class="col-lg-12">
+=======
+                    </div>
+                    
+
+                    <div class="row">
+                        <div class ="col-lg-12">
+>>>>>>> 723072806b5f36a2192bcf6be6207829eb4e60f0
                             <div class="card shadow">
                                 <div class="card-header">
                                     <h6 class="m-0 font-weight-bold text-primary">Kontak Kami</h6>
                                 </div>
+<<<<<<< HEAD
                                 <div class="card-body">
                                     <table class="table table-bordered table-striped">
                                         <thead>
@@ -92,10 +124,48 @@ $rows = mysqli_fetch_all($query, MYSQLI_ASSOC);
                                         </tbody>
                                     </table>
                                 </div>
+=======
+                            <div class="card-body">
+                        <table class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Pesan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($rows as $index => $row): ?>
+                                <tr>
+                                    <td><?php echo $index += 1 ?></td>
+                                    <td><?php echo $row['nama'] ?></td>
+                                    <td><?php echo $row['email'] ?></td>
+                                    <td><?php echo $row['subject'] ?></td>
+                                    <td><?php echo $row['pesan'] ?></td>
+                                    <td>
+                                        <a onclick="return confirm('Apakah anda yakin akan menghapus data ini??')" class="btn btn-danger btn-sm">
+                                            Hapus
+                                        </a>
+                                    </td>
+                                </tr>
+                                <?php endforeach ?>
+                            </tbody>
+                        </table>
+                        </div>
+>>>>>>> 723072806b5f36a2192bcf6be6207829eb4e60f0
                             </div>
                         </div>
                     </div>
 
+<<<<<<< HEAD
+=======
+                        </div>
+                    </div>
+
+>>>>>>> 723072806b5f36a2192bcf6be6207829eb4e60f0
                 </div>
                 <!-- /.container-fluid -->
 
